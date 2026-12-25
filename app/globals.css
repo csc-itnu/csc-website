@@ -1,0 +1,431 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-atkinson), system-ui, sans-serif;
+  --font-mono: var(--font-atkinson), system-ui, sans-serif;
+  --font-heading: var(--font-jersey), var(--font-atkinson), sans-serif;
+  --color-sidebar-ring: var(--sidebar-ring);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar: var(--sidebar);
+  --color-chart-5: var(--chart-5);
+  --color-chart-4: var(--chart-4);
+  --color-chart-3: var(--chart-3);
+  --color-chart-2: var(--chart-2);
+  --color-chart-1: var(--chart-1);
+  --color-ring: var(--ring);
+  --color-input: var(--input);
+  --color-border: var(--border);
+  --color-destructive: var(--destructive);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-accent: var(--accent);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-muted: var(--muted);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-secondary: var(--secondary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary: var(--primary);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-popover: var(--popover);
+  --color-card-foreground: var(--card-foreground);
+  --color-card: var(--card);
+  --radius-sm: calc(var(--radius) * 0.6);
+  --radius-md: calc(var(--radius) * 0.8);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) * 1.4);
+  --radius-2xl: calc(var(--radius) * 1.8);
+  --radius-3xl: calc(var(--radius) * 2.2);
+  --radius-4xl: calc(var(--radius) * 2.6);
+  --color-dither-ink: var(--dither-ink);
+  --color-dither-paper: var(--dither-paper);
+  --color-dither-blue: var(--dither-color-blue);
+  --color-dither-purple: var(--dither-color-purple);
+  --color-dither-green: var(--dither-color-green);
+  --color-dither-pink: var(--dither-color-pink);
+  --color-dither-orange: var(--dither-color-orange);
+  --color-dither-red: var(--dither-color-red);
+  --color-signal: var(--signal);
+  --color-dither-grey: var(--dither-color-grey);
+}
+
+:root {
+  --background: #efeff0;
+  --foreground: #161617;
+  --card: #e3e3e5;
+  --card-foreground: #161617;
+  --popover: #f8f8f8;
+  --popover-foreground: #161617;
+  --primary: #161617;
+  --primary-foreground: #f8f8f8;
+  --secondary: #dadadd;
+  --secondary-foreground: #161617;
+  --muted: #dadadd;
+  --muted-foreground: #55555c;
+  --accent: #dadadd;
+  --accent-foreground: #161617;
+  --destructive: #a3070f;
+  --border: #c9c9cd;
+  --input: #8b8b92;
+  --ring: #a3070f;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --radius: 0.25rem;
+  --sidebar: oklch(0.985 0 0);
+  --sidebar-foreground: oklch(0.145 0 0);
+  --sidebar-primary: oklch(0.205 0 0);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.97 0 0);
+  --sidebar-accent-foreground: oklch(0.205 0 0);
+  --sidebar-border: oklch(0.922 0 0);
+  --sidebar-ring: oklch(0.708 0 0);
+}
+
+.dark {
+  --background: #111112;
+  --foreground: #ececee;
+  --card: #1b1b1d;
+  --card-foreground: #ececee;
+  --popover: #1b1b1d;
+  --popover-foreground: #ececee;
+  --primary: #ececee;
+  --primary-foreground: #111112;
+  --secondary: #28282b;
+  --secondary-foreground: #ececee;
+  --muted: #28282b;
+  --muted-foreground: #a9a9b0;
+  --accent: #28282b;
+  --accent-foreground: #ececee;
+  --destructive: #ff3636;
+  --border: #333337;
+  --input: #6e6e76;
+  --ring: #ff3636;
+  --chart-1: oklch(0.87 0 0);
+  --chart-2: oklch(0.556 0 0);
+  --chart-3: oklch(0.439 0 0);
+  --chart-4: oklch(0.371 0 0);
+  --chart-5: oklch(0.269 0 0);
+  --sidebar: oklch(0.205 0 0);
+  --sidebar-foreground: oklch(0.985 0 0);
+  --sidebar-primary: oklch(0.488 0.243 264.376);
+  --sidebar-primary-foreground: oklch(0.985 0 0);
+  --sidebar-accent: oklch(0.269 0 0);
+  --sidebar-accent-foreground: oklch(0.985 0 0);
+  --sidebar-border: oklch(1 0 0 / 10%);
+  --sidebar-ring: oklch(0.556 0 0);
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+  html {
+    @apply font-sans;
+  }
+  :root {
+    --dither-ink: #a3070f;
+    --dither-paper: var(--background);
+    --dither-cell: 3px;
+    --dither-color-blue: #2f62a8;
+    --dither-color-purple: oklch(0.53 0.22 302);
+    --dither-color-green: oklch(0.58 0.15 152);
+    --dither-color-pink: oklch(0.58 0.21 355);
+    --dither-color-orange: oklch(0.64 0.17 52);
+    --dither-color-red: #a3070f;
+    --signal: #a3070f;
+    --door-rays: #161617;
+    --door-faint: #d9d3d4;
+    --dither-color-grey: oklch(0.47 0 0);
+    --dither-bloom: 0.6;
+  }
+  .dark {
+    --dither-ink: #c80c14;
+    --dither-paper: var(--background);
+    --dither-cell: 3px;
+    --dither-color-blue: #7fb0e6;
+    --dither-color-purple: oklch(0.7 0.18 304);
+    --dither-color-green: oklch(0.78 0.17 152);
+    --dither-color-pink: oklch(0.74 0.17 354);
+    --dither-color-orange: oklch(0.79 0.15 62);
+    --dither-color-red: #d10e16;
+    --signal: #ff3636;
+    --door-rays: #8c090f;
+    --door-faint: #331518;
+    --dither-color-grey: oklch(0.66 0 0);
+    --dither-bloom: 1;
+  }
+}
+@layer base {
+  html {
+    color-scheme: light;
+    scrollbar-gutter: stable;
+  }
+  html.dark {
+    color-scheme: dark;
+  }
+  body {
+    @apply text-base leading-relaxed;
+    -webkit-tap-highlight-color: transparent;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-heading font-normal text-balance;
+    line-height: 0.92;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  a,
+  button {
+    touch-action: manipulation;
+  }
+  :focus-visible {
+    outline: 3px solid var(--ring);
+    outline-offset: 3px;
+  }
+}
+
+/* Type scale. Jersey 10 sits small on its em, so display sizes run large. */
+@utility text-display {
+  font-size: clamp(3.25rem, min(17.5vw, 18svh), 11rem);
+  line-height: 0.78;
+}
+@utility text-title {
+  font-size: clamp(3rem, 6.5vw, 6rem);
+  line-height: 0.84;
+}
+@utility text-heading {
+  font-size: clamp(2.25rem, 3.6vw, 3.25rem);
+  line-height: 0.92;
+}
+@utility text-lead {
+  font-size: clamp(1.125rem, 1.35vw, 1.375rem);
+  line-height: 1.5;
+}
+@utility shell {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3rem);
+}
+@utility link-ink {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 4px;
+  text-decoration-color: var(--signal);
+  &:hover {
+    color: var(--signal);
+  }
+}
+
+/* A real terminal needs real columns. */
+.terminal {
+  font-family: ui-monospace, Consolas, "Cascadia Mono", monospace;
+  font-size: 0.9375rem;
+}
+/* What the terminal's script does to the page for five seconds. */
+html[data-takeover] {
+  --background: #1c0205;
+  --card: #2e0408;
+  --muted: #3a060b;
+  --foreground: #ff6b6b;
+  --muted-foreground: #e2484f;
+  & img {
+    filter: grayscale(1) contrast(1.4) brightness(0.7);
+  }
+  & main {
+    animation: takeover 900ms steps(1) infinite;
+  }
+}
+@keyframes takeover {
+  0%,
+  62%,
+  100% {
+    transform: none;
+  }
+  8% {
+    transform: translate(-10px, 2px) skewX(-2deg);
+  }
+  14% {
+    transform: translate(7px, -3px);
+  }
+  20% {
+    transform: translate(-3px, 0) skewX(1.5deg);
+  }
+  26% {
+    transform: none;
+  }
+}
+
+.header-fade {
+  background: linear-gradient(
+    var(--background) 20%,
+    color-mix(in srgb, var(--background) 92%, transparent) 42%,
+    color-mix(in srgb, var(--background) 68%, transparent) 62%,
+    color-mix(in srgb, var(--background) 26%, transparent) 82%,
+    transparent
+  );
+}
+
+/*
+ * Team portraits. The photo sits a little larger than its frame and drifts
+ * inside it: with the scroll (`transform`) and with the pointer (`translate`).
+ * Both run on the compositor; nothing here repaints.
+ */
+.portrait-photo {
+  inset: -7%;
+  width: 114%;
+  height: 114%;
+  max-width: none;
+}
+.pass {
+  transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg));
+  transition: transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+.portrait-corners {
+  background: var(--background);
+  mask:
+    var(--corner-tl) top left,
+    var(--corner-tr) top right,
+    var(--corner-bl) bottom left,
+    var(--corner-br) bottom right;
+  mask-repeat: no-repeat;
+}
+@media (hover: hover) {
+  .portrait-photo {
+    transition:
+      translate 350ms cubic-bezier(0.22, 1, 0.36, 1),
+      scale 350ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+  .portrait-corners {
+    transition: background-color 200ms;
+  }
+  .portrait:hover .portrait-photo {
+    scale: 1.04;
+    translate: calc(var(--px, 0) * -3%) calc(var(--py, 0) * -3%);
+  }
+  .portrait:hover .portrait-corners {
+    background: var(--dither-color-red);
+  }
+}
+.portrait:focus-within .portrait-corners {
+  background: var(--dither-color-red);
+}
+/* A scroll-linked animation ignores its duration, so it has to be left out. */
+@supports (animation-timeline: view()) {
+  html[data-motion="off"] :is(.portrait, .portrait-photo) {
+    animation: none !important;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .portrait {
+      animation: portrait-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .portrait-photo {
+      animation: portrait-drift linear both;
+      animation-timeline: view();
+    }
+  }
+}
+@keyframes portrait-rise {
+  from {
+    opacity: 0;
+    transform: translateY(3rem);
+  }
+}
+@keyframes portrait-drift {
+  from {
+    transform: translateY(-5%);
+  }
+  to {
+    transform: translateY(5%);
+  }
+}
+
+/* The motion switch in the footer, and the system setting, stop everything. */
+html[data-motion="off"] *,
+html[data-motion="off"] *::before,
+html[data-motion="off"] *::after {
+  animation-duration: 0.01ms !important;
+  animation-iteration-count: 1 !important;
+  transition-duration: 0.01ms !important;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+::selection {
+  background: #c90f20;
+  color: #fff;
+}
+html {
+  scrollbar-color: var(--input) var(--background);
+}
+
+/* Lenis */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+/* The padlock */
+@keyframes padlock-blink {
+  0%,
+  94%,
+  100% {
+    transform: scaleY(1);
+  }
+  97% {
+    transform: scaleY(0.1);
+  }
+}
+@keyframes padlock-step {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-1px);
+  }
+}
+.padlock-blink {
+  animation: padlock-blink 4.2s infinite;
+  transform-origin: 8px 11.5px;
+}
+.padlock-leg {
+  animation: padlock-step 0.36s steps(2) infinite;
+}
+.padlock-leg-late {
+  animation-delay: 0.18s;
+}

@@ -1,0 +1,6 @@
+# Hello, friend. Good instinct: always read this file.
+User-agent: *
+Allow: /
+Disallow: /leave-me-here
+
+Sitemap: https://csc-itnu.vercel.app/sitemap.xml
