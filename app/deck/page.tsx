@@ -841,9 +841,9 @@ const First = () => (
           </p>
         </div>
         <div>
-          <h3>First-edition price</h3>
+          <h3>Small cost, right people</h3>
           <p className="lead quiet mt-[0.3em]">
-            Gold works out to about ₹83 a student, Silver to about ₹33.
+            Gold works out to about ₹167 a student, Silver to about ₹83.
           </p>
         </div>
         <div>
@@ -859,17 +859,17 @@ const First = () => (
 
 const Value = () => (
   <>
-    <h2>The top spot costs less here</h2>
+    <h2>The going rate for the top spot</h2>
     <Bars
-      title="Price of the title sponsorship at student events in India, in thousand rupees"
+      title="Starting price of the top sponsor tier at student events in India, in thousand rupees"
       data={TITLE_PRICES}
       ours={0}
       height={215}
     />
     <p className="lead">
-      The other three are 2026 hackathons that publish their prices.{" "}
+      The other four are 2026 hackathons that publish their prices.{" "}
       <span className="ink">
-        Ours is a first edition, and every player is there for security.
+        We match most of them, and every player is there for security.
       </span>
     </p>
   </>
