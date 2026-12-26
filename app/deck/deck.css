@@ -142,10 +142,6 @@ html:has(.deck) {
   font-size: var(--t-number);
   line-height: 0.72;
 }
-.sheet .big.wide {
-  font-size: calc(var(--t-number) * 0.66);
-  white-space: nowrap;
-}
 .sheet .big.mid {
   font-size: calc(var(--t-number) * 0.52);
 }
@@ -176,6 +172,15 @@ html:has(.deck) {
   line-height: 1;
   color: var(--muted-foreground);
 }
+.slide-foot .sources {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1em;
+}
+.slide-foot .sources a {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
 /* A photo that fills one side of the slide, or all of it. */
 .bleed {
   position: absolute;
@@ -200,9 +205,6 @@ html:has(.deck) {
 }
 
 .bleed.cover {
-  --from: 50%;
-}
-.bleed.half {
   --from: 50%;
 }
 
@@ -255,19 +257,6 @@ html:has(.deck) {
 }
 
 /* One flag per challenge, the solved ones flying. */
-.flags {
-  display: grid;
-  grid-template-columns: repeat(12, 1fr);
-  gap: calc(var(--u) * 14) calc(var(--u) * 10);
-}
-.flags i {
-  height: calc(var(--u) * 46);
-  border-left: calc(var(--u) * 4) solid var(--stone);
-}
-.flags i.on {
-  border-color: var(--foreground);
-  background: linear-gradient(var(--signal) 0 0) no-repeat 0 0 / 85% 58%;
-}
 
 .areas {
   display: grid;
@@ -311,9 +300,6 @@ html:has(.deck) {
 }
 .sheet table.perks thead th {
   font-size: calc(var(--t-head) * 0.84);
-}
-.sheet table.others :is(th, td) {
-  padding-block: calc(var(--u) * 15);
 }
 .sheet .perks td,
 .sheet .perks thead th {
@@ -522,6 +508,8 @@ html:has(.deck) {
   }
   .slide-foot {
     inset: auto 1.25rem 2rem;
+    flex-wrap: wrap;
+    gap: 0.8rem 1.5rem;
   }
   .bleed {
     position: relative;
@@ -551,13 +539,6 @@ html:has(.deck) {
   .areas.two {
     grid-template-columns: 1fr;
     gap: 1.75rem;
-  }
-  .flags {
-    gap: 0.6rem 0.4rem;
-  }
-  .flags i {
-    height: 1.75rem;
-    border-width: 0 0 0 2px;
   }
   .people {
     grid-template-columns: 1fr;
