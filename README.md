@@ -23,6 +23,7 @@ Then open http://localhost:3000.
 | `pnpm run test`      | Runs the browser tests against the production build. Needs Google Chrome, and `pnpm run build` first |
 
 | `pnpm run social-images` | Redraws the images shown when a page is shared. Start the site first, and pass its address if it isn't on port 3000 |
+| `pnpm run deck-pdf` | Remakes `public/csc-pitch-deck.pdf` from the `/deck` page. Start the site first, and pass its address if it isn't on port 3000 |
 
 ## Change the content
 
@@ -34,6 +35,7 @@ Then open http://localhost:3000.
 | Team members             | `lib/team.ts`, with photos in `public/team` |
 | Daily cipher messages    | `lib/cipher.ts`                             |
 | Phishing game messages   | `lib/phish.ts`                              |
+| Sponsorship deck         | `lib/deck.ts` for numbers, prices and dates, `app/deck/page.tsx` for slides. Then `pnpm run deck-pdf` |
 
 ## Where things are
 

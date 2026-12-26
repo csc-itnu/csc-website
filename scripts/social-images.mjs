@@ -56,6 +56,12 @@ const CARDS = [
     title: "Can you open it?",
   },
   {
+    art: "padlock",
+    name: "deck",
+    sub: "12 to 14 February 2027",
+    title: "Chakravyuh CTF",
+  },
+  {
     art: "planet",
     name: "studio",
     sub: "Make a dithered wallpaper",

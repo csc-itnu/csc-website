@@ -5,6 +5,7 @@ import { DitherText } from "@/components/dithercn/dither-text";
 import { ContactIcon } from "@/components/site/contact-icon";
 import { PacingPadlock } from "@/components/site/padlock";
 import { Preferences } from "@/components/site/preferences";
+import { DECK_LINK } from "@/lib/deck";
 import { CONTACTS, NAV, SITE } from "@/lib/site";
 
 export const Footer = () => (
@@ -31,7 +32,7 @@ export const Footer = () => (
         </div>
         <nav aria-label="Footer">
           <ul className="space-y-2">
-            {NAV.map(({ href, label }) => (
+            {[...NAV, DECK_LINK].map(({ href, label }) => (
               <li key={href}>
                 <Link href={href} className="hover:text-signal">
                   {label}

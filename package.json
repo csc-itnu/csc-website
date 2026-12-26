@@ -12,7 +12,8 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "test": "playwright test",
-    "social-images": "node scripts/social-images.mjs"
+    "social-images": "node scripts/social-images.mjs",
+    "deck-pdf": "node scripts/deck-pdf.mjs"
   },
   "dependencies": {
     "@base-ui/react": "^1.10.0",

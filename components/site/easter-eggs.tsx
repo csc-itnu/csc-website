@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 
 import dynamic from "next/dynamic";
+import { usePathname } from "next/navigation";
 
 import { OPEN_TERMINAL } from "@/lib/secrets";
 
@@ -27,6 +28,8 @@ const isTyping = (target: EventTarget | null) =>
 /** Listens for the ways in. The terminal itself loads only when one is used. */
 export const EasterEggs = () => {
   const [open, setOpen] = useState(false);
+  // The pitch deck is for reading, so nobody walks over it.
+  const reading = usePathname() === "/deck";
   // The companion arrives once the page itself is done.
   const [settled, setSettled] = useState(false);
   useEffect(() => {
@@ -88,7 +91,7 @@ export const EasterEggs = () => {
   }, []);
   return (
     <>
-      {settled ? <Companion /> : null}
+      {settled && !reading ? <Companion /> : null}
       {open ? <Terminal onClose={() => setOpen(false)} /> : null}
     </>
   );
