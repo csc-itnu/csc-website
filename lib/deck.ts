@@ -103,25 +103,25 @@ export const WANTED = [
 export const TIERS = [
   {
     name: "Title",
-    price: 40_000,
+    price: 100_000,
     give: "Top prizes paid directly to winners, or vouchers of that value",
     gets: ["Your name in the title", "10-minute opening talk", "Opted-in résumés"],
   },
   {
     name: "Gold",
-    price: 25_000,
+    price: 50_000,
     give: "Prizes paid directly to winners, or vouchers and licences",
     gets: ["Logo on the stream", "3 posts and a reel", "Opted-in résumés"],
   },
   {
     name: "Silver",
-    price: 10_000,
+    price: 25_000,
     give: "T-shirts or swag, or beginner prizes",
     gets: ["Logo on posters", "2 posts", "Two shout-outs"],
   },
   {
     name: "Supporter",
-    price: 5000,
+    price: 10_000,
     give: "Vouchers, certificates or goodies",
     gets: ["Logo on the website", "Shared thank-you post", "Mention at the closing"],
   },
@@ -248,6 +248,7 @@ export const TITLE_PRICES = [
   { name: "Chakravyuh CTF", value: TIERS[0].price / 1000 },
   { name: "Hack4Humanity", value: 100 },
   { name: "Codemahotsav", value: 100 },
+  { name: "HackBaroda", value: 100 },
   { name: "Flying Wings, IITJ", value: 200 },
 ] as const;
 
@@ -347,6 +348,11 @@ export const SOURCES = [
     href: "https://codemahotsav.in/",
     on: "Value",
     text: "Sponsor prices: Codemahotsav, Pune, 2026",
+  },
+  {
+    href: "https://steadfast-tuba-965.notion.site/HACKBARODA-2026-SPONSORSHIP-32d57cbc9eff80a4bc4affef3a9c7d75",
+    on: "Value",
+    text: "Sponsor prices: HackBaroda, Vadodara, 2026",
   },
   {
     href: "https://lac.tf/sponsorship.pdf",
