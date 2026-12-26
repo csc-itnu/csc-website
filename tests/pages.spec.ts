@@ -11,6 +11,7 @@ const PAGES = [
   "/challenge",
   "/studio",
   "/contact",
+  "/deck",
   "/leave-me-here",
 ];
 

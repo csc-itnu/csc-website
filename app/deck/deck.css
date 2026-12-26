@@ -1,0 +1,711 @@
+/*
+ * The pitch deck. On a computer and on paper every slide is a 1600 by 900
+ * sheet, and --u is one pixel of that sheet at whatever size it is shown. On a
+ * phone the same slides open up into a page that scrolls.
+ */
+body:has(.deck) > header,
+body:has(.deck) > footer {
+  display: none;
+}
+
+html:has(.deck) {
+  scrollbar-gutter: auto;
+}
+
+.deck {
+  --bar: 3.75rem;
+  --stone: #6e6e76;
+  --deck-font: var(--font-jersey), var(--font-atkinson), sans-serif;
+  background: var(--background);
+  color: var(--foreground);
+}
+.deck:fullscreen {
+  --bar: 0px;
+}
+.deck:fullscreen .deck-bar {
+  display: none;
+}
+.deck-slides {
+  height: 100svh;
+  overflow-y: auto;
+  scroll-snap-type: y mandatory;
+  scrollbar-width: none;
+  outline: none;
+}
+.deck-bar {
+  position: fixed;
+  z-index: 20;
+  inset: auto 0 0;
+  height: var(--bar);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-inline: 1.25rem;
+  background: var(--background);
+  border-top: 1px solid var(--border);
+}
+.deck-step {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  cursor: pointer;
+}
+.deck-step:hover {
+  color: var(--signal);
+}
+.deck-step:disabled {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.slide {
+  height: 100svh;
+  padding-bottom: var(--bar);
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  scroll-snap-align: start;
+  background: var(--background);
+  color: var(--foreground);
+}
+.slide.accent-band {
+  --signal: #fff;
+  --muted-foreground: #ffd9d4;
+  background: #78070d;
+  color: #fff;
+}
+.stage {
+  position: relative;
+  width: min(100%, calc((100svh - var(--bar)) * 16 / 9));
+  aspect-ratio: 16 / 9;
+  container-type: inline-size;
+  overflow: hidden;
+}
+.sheet {
+  --u: calc(100cqw / 1600);
+  --t-hero: calc(var(--u) * 146);
+  --t-number: calc(var(--u) * 250);
+  --t-title: calc(var(--u) * 122);
+  --t-head: calc(var(--u) * 58);
+  --t-lead: calc(var(--u) * 34);
+  --t-body: calc(var(--u) * 28);
+  --t-small: calc(var(--u) * 22);
+  position: absolute;
+  inset: 0;
+  padding: calc(var(--u) * 76) calc(var(--u) * 90) calc(var(--u) * 116);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: calc(var(--u) * 40);
+  font-size: var(--t-body);
+  line-height: 1.42;
+}
+.sheet h1,
+.sheet h2,
+.sheet h3,
+.sheet .big {
+  font-family: var(--deck-font);
+  text-wrap: balance;
+}
+.sheet h1 {
+  font-size: var(--t-hero);
+  line-height: 0.84;
+}
+.sheet h2 {
+  font-size: var(--t-title);
+  line-height: 0.88;
+  max-width: 14.5em;
+}
+.sheet h3 {
+  font-size: var(--t-head);
+  line-height: 0.9;
+}
+.sheet h2.huge {
+  font-size: calc(var(--t-title) * 2);
+  line-height: 0.78;
+}
+.sheet h3.name {
+  font-size: calc(var(--t-head) * 0.72);
+  white-space: nowrap;
+}
+.sheet .lead {
+  font-size: var(--t-lead);
+  line-height: 1.36;
+}
+.sheet .small {
+  font-size: var(--t-small);
+  line-height: 1.4;
+}
+.sheet .big {
+  font-size: var(--t-number);
+  line-height: 0.72;
+}
+.sheet .big.wide {
+  font-size: calc(var(--t-number) * 0.66);
+  white-space: nowrap;
+}
+.sheet .big.mid {
+  font-size: calc(var(--t-number) * 0.52);
+}
+.sheet .quiet {
+  color: var(--muted-foreground);
+}
+.sheet .ink {
+  color: var(--signal);
+}
+.sheet .row {
+  display: grid;
+  grid-template-columns: var(--cols, 1fr 1fr);
+  gap: calc(var(--u) * 64);
+}
+.sheet .stack {
+  display: grid;
+  align-content: start;
+  gap: calc(var(--u) * 14);
+}
+.slide-foot {
+  position: absolute;
+  z-index: 2;
+  inset: auto calc(var(--u) * 90) calc(var(--u) * 36);
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  font-size: var(--t-small);
+  line-height: 1;
+  color: var(--muted-foreground);
+}
+/* A photo that fills one side of the slide, or all of it. */
+.bleed {
+  position: absolute;
+  inset: 0 0 0 var(--from, 42%);
+  z-index: 0;
+}
+.sheet > :not(.bleed, .slide-foot) {
+  position: relative;
+  z-index: 1;
+}
+.shot:not(.bleed) {
+  position: relative;
+  overflow: hidden;
+}
+
+.bleed {
+  overflow: hidden;
+}
+/* Under the solid edge of the dots, or a hairline of photo shows beside them. */
+.bleed:has(> canvas) img {
+  clip-path: inset(0 0 0 3px);
+}
+
+.bleed.cover {
+  --from: 50%;
+}
+.bleed.half {
+  --from: 50%;
+}
+
+.sheet h1 {
+  max-width: 5.9em;
+  text-wrap: wrap;
+}
+.tiles {
+  display: flex;
+  gap: calc(var(--u) * 20);
+}
+.tiles > div {
+  flex: 1;
+  display: flex;
+  flex-direction: column-reverse;
+  gap: calc(var(--u) * 10);
+  padding: calc(var(--u) * 24) calc(var(--u) * 26);
+  background: var(--card);
+}
+.tiles dd {
+  font-family: var(--deck-font);
+  font-size: calc(var(--t-title) * 0.78);
+  line-height: 0.9;
+  color: var(--signal);
+}
+
+/*
+ * Charts have fixed pixel sizes, so the slide zooms them. --k is the width of
+ * the slide over 1600, measured by DeckShell, and exactly 1 on paper. Until the
+ * script has run, --k-guess works out the same number from the window.
+ */
+.chart {
+  --k-guess: tan(
+    atan2(min(100vw, (100svh - var(--bar)) * 16 / 9), 1600px)
+  );
+  zoom: calc(var(--k, var(--k-guess)) * 1.85);
+}
+.chart .font-mono {
+  font-family: inherit;
+}
+.chart .fill-muted-foreground {
+  fill: var(--foreground);
+}
+.chart .text-muted-foreground {
+  color: var(--foreground);
+}
+.chart-title {
+  margin-bottom: 0.7em;
+  color: var(--muted-foreground);
+}
+
+/* One flag per challenge, the solved ones flying. */
+.flags {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  gap: calc(var(--u) * 14) calc(var(--u) * 10);
+}
+.flags i {
+  height: calc(var(--u) * 46);
+  border-left: calc(var(--u) * 4) solid var(--stone);
+}
+.flags i.on {
+  border-color: var(--foreground);
+  background: linear-gradient(var(--signal) 0 0) no-repeat 0 0 / 85% 58%;
+}
+
+.areas {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: calc(var(--u) * 50) calc(var(--u) * 60);
+}
+.areas.two {
+  grid-template-columns: 1fr 1fr;
+}
+.areas dd {
+  margin-top: 0.4em;
+}
+
+/* Tables. */
+.sheet table {
+  width: 100%;
+  border-collapse: collapse;
+  table-layout: fixed;
+}
+.sheet th,
+.sheet td {
+  padding: calc(var(--u) * 18) calc(var(--u) * 28) calc(var(--u) * 18) 0;
+  text-align: left;
+  vertical-align: top;
+  font-weight: 400;
+}
+.sheet thead th {
+  font-family: var(--deck-font);
+  font-size: var(--t-head);
+  line-height: 0.92;
+  vertical-align: bottom;
+}
+.sheet tbody tr {
+  border-top: 1px solid var(--border);
+}
+.sheet tbody th {
+  color: var(--muted-foreground);
+}
+.sheet table.perks :is(th, td) {
+  padding-block: calc(var(--u) * 5.5);
+}
+.sheet table.perks thead th {
+  font-size: calc(var(--t-head) * 0.84);
+}
+.sheet table.others :is(th, td) {
+  padding-block: calc(var(--u) * 15);
+}
+.sheet .perks td,
+.sheet .perks thead th {
+  padding-left: calc(var(--u) * 28);
+}
+.sheet .ours {
+  background: #78070d;
+  color: #fff;
+  padding-left: calc(var(--u) * 28);
+}
+.sheet .facts .ours + :not(.ours) {
+  padding-left: calc(var(--u) * 28);
+}
+
+/* What it takes from each partner. */
+.tiers {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: calc(var(--u) * 20);
+}
+.tiers > div {
+  background: var(--card);
+  padding: calc(var(--u) * 24) calc(var(--u) * 28);
+}
+.tiers > div:first-child {
+  background: #78070d;
+  color: #fff;
+}
+.tiers .price {
+  font-family: var(--deck-font);
+  font-size: calc(var(--t-title) * 0.68);
+  line-height: 1;
+}
+.tiers .give {
+  min-height: 3.9em;
+  margin-top: calc(var(--u) * 10);
+  font-size: calc(var(--u) * 26);
+  line-height: 1.3;
+}
+.tiers ul {
+  display: grid;
+  gap: calc(var(--u) * 9);
+  margin-top: calc(var(--u) * 12);
+}
+.tiers li {
+  padding-top: calc(var(--u) * 9);
+  font-size: calc(var(--u) * 26);
+  border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent);
+  line-height: 1.25;
+}
+
+.strip {
+  display: flex;
+  gap: calc(var(--u) * 34);
+}
+.strip > div {
+  display: flex;
+  flex-direction: column-reverse;
+}
+.strip dd {
+  font-family: var(--deck-font);
+  font-size: calc(var(--t-title) * 0.86);
+  line-height: 0.9;
+}
+
+.risks {
+  display: grid;
+  gap: calc(var(--u) * 24);
+}
+.risks > div {
+  display: grid;
+  grid-template-columns: 1fr 1.2fr;
+  align-items: center;
+  gap: calc(var(--u) * 50);
+  padding-top: calc(var(--u) * 22);
+  border-top: 1px solid var(--border);
+}
+
+/* Seven dates: three on top, four below, joined by dashes. */
+.timeline {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: calc(var(--u) * 46) calc(var(--u) * 52);
+}
+.timeline li {
+  position: relative;
+  grid-column: span 3;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  align-items: center;
+  gap: calc(var(--u) * 14) calc(var(--u) * 18);
+}
+.timeline li:nth-child(-n + 3) {
+  grid-column: span 4;
+}
+.timeline .icon {
+  width: calc(var(--u) * 58);
+}
+.timeline h3 {
+  font-size: calc(var(--t-head) * 0.86);
+}
+.timeline p {
+  grid-column: 1 / -1;
+  display: grid;
+  align-items: center;
+  height: calc(var(--u) * 118);
+  padding: 0 calc(var(--u) * 22);
+  line-height: 1.2;
+  background: var(--card);
+}
+.timeline .you p {
+  background: var(--foreground);
+  color: var(--background);
+}
+.timeline .live p {
+  background: #78070d;
+  color: #fff;
+}
+.timeline .after p {
+  background: none;
+  border: 2px solid var(--stone);
+}
+.timeline li:not(:nth-child(3), :last-child)::after {
+  content: "";
+  position: absolute;
+  left: calc(100% + var(--u) * 6);
+  bottom: calc(var(--u) * 55);
+  width: calc(var(--u) * 40);
+  border-top: calc(var(--u) * 4) dashed var(--signal);
+}
+
+.people {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: calc(var(--u) * 24);
+}
+.people li {
+  display: grid;
+  gap: calc(var(--u) * 20);
+}
+.people .face {
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  height: calc(var(--u) * 250);
+  background: #2c2c31;
+}
+.people .face svg {
+  width: calc(var(--u) * 146);
+}
+.people .crowd {
+  gap: calc(var(--u) * 10);
+}
+.people .crowd svg {
+  width: calc(var(--u) * 74);
+}
+.people p {
+  margin-top: 0.3em;
+  line-height: 1.15;
+}
+
+.mail {
+  font-family: var(--deck-font);
+  font-size: calc(var(--t-title) * 0.8);
+  line-height: 1;
+}
+
+/* Phones, tablets and short screens: one page that scrolls. */
+@media screen and (max-width: 1023px), screen and (max-height: 500px) {
+  .deck {
+    padding-bottom: var(--bar);
+  }
+  .deck-slides {
+    height: auto;
+    overflow: visible;
+  }
+  .slide {
+    height: auto;
+    padding: 0;
+    scroll-margin-top: 0;
+  }
+  .stage {
+    width: 100%;
+    max-width: 44rem;
+    aspect-ratio: auto;
+    container-type: normal;
+    overflow: visible;
+  }
+  .sheet {
+    --u: 0.5px;
+    --t-hero: clamp(3.3rem, 15.5vw, 7rem);
+    --t-number: clamp(6rem, 30vw, 10rem);
+    --t-title: clamp(2.6rem, 11.5vw, 4.5rem);
+    --t-head: 2.1rem;
+    --t-lead: 1.25rem;
+    --t-body: 1.0625rem;
+    --t-small: 0.9375rem;
+    position: relative;
+    inset: auto;
+    padding: 4.5rem 1.25rem 6rem;
+    gap: 2.25rem;
+  }
+  .sheet .row {
+    grid-template-columns: var(--phone, 1fr);
+    gap: 2rem;
+  }
+  .slide-foot {
+    inset: auto 1.25rem 2rem;
+  }
+  .bleed {
+    position: relative;
+    inset: auto;
+    height: 19rem;
+    margin: -4.5rem -1.25rem 0;
+  }
+  .sheet h2.huge {
+    font-size: calc(var(--t-title) * 1.5);
+  }
+  .chart {
+    zoom: 1.05;
+  }
+  .tiles {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .tiles {
+    gap: 0.75rem;
+  }
+  .tiles > div {
+    padding: 1rem;
+    gap: 0.4rem;
+  }
+  .areas,
+  .areas.two {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .flags {
+    gap: 0.6rem 0.4rem;
+  }
+  .flags i {
+    height: 1.75rem;
+    border-width: 0 0 0 2px;
+  }
+  .people {
+    grid-template-columns: 1fr;
+    gap: 0.75rem;
+  }
+  .people li {
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: center;
+    gap: 1.25rem;
+  }
+  .people .face {
+    height: 6rem;
+  }
+  .people .face svg {
+    width: 3.5rem;
+  }
+  .people .crowd {
+    gap: 0.25rem;
+  }
+  .people .crowd svg {
+    width: 1.75rem;
+  }
+  .timeline {
+    grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+  .timeline li,
+  .timeline li:nth-child(-n + 3) {
+    grid-column: auto;
+    gap: 0.75rem 1rem;
+  }
+  .timeline .icon {
+    width: 2.25rem;
+  }
+  .timeline p {
+    height: auto;
+    padding: 1rem;
+  }
+  .timeline li:not(:last-child)::after {
+    display: none;
+  }
+  .tiers .give {
+    min-height: 0;
+    font-size: var(--t-body);
+  }
+  .facts,
+  .facts tbody,
+  .facts tr,
+  .facts :is(th, td) {
+    display: block;
+  }
+  .sheet .facts :is(th, td) {
+    padding: 0.2rem 0;
+  }
+  .sheet .facts .ours {
+    padding: 0.5rem 0.75rem;
+  }
+  .sheet .facts .ours + :not(.ours) {
+    padding-left: 0;
+  }
+  .facts tbody tr {
+    padding-block: 1rem;
+  }
+  .sheet table.perks :is(th, td) {
+    padding: 0.6rem 0.3rem;
+    font-size: 0.9375rem;
+  }
+  .sheet table.perks thead th {
+    font-size: 1rem;
+  }
+  .sheet .perks .ours {
+    padding-left: 0.4rem;
+  }
+  .tiers,
+  .risks > div {
+    grid-template-columns: 1fr;
+    gap: 1rem;
+  }
+  .tiers > div {
+    padding: 1.25rem;
+  }
+  .tiers li {
+    font-size: var(--t-body);
+  }
+  .tiers ul {
+    gap: 0.6rem;
+  }
+  .tiers li {
+    padding-top: 0.6rem;
+  }
+  .risks {
+    gap: 1.5rem;
+  }
+  .risks > div {
+    gap: 0.5rem;
+    padding-top: 1.25rem;
+  }
+  .strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.25rem;
+  }
+  .mail {
+    font-size: clamp(1.75rem, 8vw, 3rem);
+  }
+}
+
+@page deck {
+  size: 1600px 900px;
+  margin: 0;
+}
+@media print {
+  /* A page rounds up to a hair more than its slide, which would print white. */
+  html:has(.deck) {
+    background: var(--background);
+  }
+  /* The skip link is fixed, so it would show up on every page. */
+  body:has(.deck) > a {
+    display: none;
+  }
+  .deck {
+    --k: 1 !important;
+  }
+  .deck,
+  .deck * {
+    print-color-adjust: exact;
+    -webkit-print-color-adjust: exact;
+  }
+  .deck-bar {
+    display: none;
+  }
+  .deck-slides {
+    height: auto;
+    overflow: visible;
+  }
+  .slide {
+    page: deck;
+    width: 1600px;
+    height: 900px;
+    padding: 0;
+    break-inside: avoid;
+    break-after: page;
+  }
+  .slide:last-child {
+    break-after: auto;
+  }
+  .stage {
+    width: 1600px;
+    height: 900px;
+  }
+}

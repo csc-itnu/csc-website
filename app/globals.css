@@ -3,6 +3,12 @@
 @import "shadcn/tailwind.css";
 
 @custom-variant dark (&:is(.dark *));
+/* The pitch deck as one page that scrolls. Same rule as in app/deck/deck.css. */
+@custom-variant flow {
+  @media screen and (max-width: 1023px), screen and (max-height: 500px) {
+    @slot;
+  }
+}
 
 @theme inline {
   --color-background: var(--background);

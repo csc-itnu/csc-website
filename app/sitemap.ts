@@ -1,6 +1,7 @@
 import type { MetadataRoute } from "next";
 
 import { ADANI } from "@/lib/achievements";
+import { DECK_LINK } from "@/lib/deck";
 import { EVENTS } from "@/lib/events";
 import { absolute } from "@/lib/seo";
 import { NAV } from "@/lib/site";
@@ -8,7 +9,7 @@ import { NAV } from "@/lib/site";
 export default function sitemap(): MetadataRoute.Sitemap {
   return [
     { url: absolute("/") },
-    ...NAV.map(({ href }) => ({
+    ...[...NAV, DECK_LINK].map(({ href }) => ({
       url: absolute(href),
       ...(href === "/achievements" && { images: [absolute(ADANI.photo)] }),
     })),

@@ -1,4 +1,5 @@
 import { ADANI } from "@/lib/achievements";
+import { DECK_LINK, DECK_PDF } from "@/lib/deck";
 import { EVENTS, formatDate } from "@/lib/events";
 import { absolute } from "@/lib/seo";
 import { CONTACTS, FAQ, JOIN_URL, SITE } from "@/lib/site";
@@ -17,6 +18,7 @@ export const GET = () =>
         `- [Achievements](${absolute("/achievements")}): ${ADANI.result} at the ${ADANI.title}`,
         `- [Team](${absolute("/team")}): the students who run the club`,
         `- [Daily challenge](${absolute("/challenge")}): a new cipher every day and a phishing quiz`,
+        `- [Pitch deck](${absolute(DECK_LINK.href)}): for partners who want to work with the club. As a PDF: ${absolute(DECK_PDF)}`,
         `- [Join](${JOIN_URL}): the membership form`,
       ].join("\n"),
       "## Events",
